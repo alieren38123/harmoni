@@ -2,11 +2,11 @@
 
 # HARMONI (personal fork)
 
-A Python app that downloads music from Spotify playlists and YouTube links with **yt-dlp**. It has a desktop interface and a command line.
+A Python app that downloads music from Spotify playlists and YouTube with **yt-dlp**. It has a desktop interface and a command line.
 
 > This repository is a fork of [Ssenseii/harmoni](https://github.com/Ssenseii/harmoni). The app is the work of Ssenseii and its contributors. For the current version and ready-made downloads, use the original project.
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-30363d?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3.11%2B-30363d?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows_%C2%B7_macOS_%C2%B7_Linux-30363d?style=flat-square)
 [![License](https://img.shields.io/badge/license-MIT-30363d?style=flat-square)](LICENSE)
 
@@ -25,7 +25,7 @@ The branch adds:
 - Live progress, speed and remaining time for each track
 - Automatic retries with growing wait times
 - Skipping tracks that are already in the folder
-- A report of failed downloads after each run
+- A text file listing the tracks in the queue that failed to download
 
 <img src="images/gui_download_controls.png" alt="Downloads screen in the branch: speed limit and parallel download sliders, three tracks downloading with speed and remaining time" width="100%">
 
@@ -35,7 +35,8 @@ The branch adds:
 
 - Imports Spotify playlists from an [Exportify](https://exportify.net) CSV file, with no API setup
 - Optionally connects to your Spotify account for playlists and liked songs
-- Downloads from YouTube links or by searching for artist and song
+- Searches YouTube for the artist and song, then downloads the first result
+- Downloads directly from a YouTube link, only in the command line version
 - Writes track information into MP3 files
 - Finds duplicates and tidies the library
 
@@ -52,7 +53,7 @@ The branch adds:
 
 ## Run from source
 
-Requires Python 3.9 or newer and ffmpeg.
+Requires Python 3.11 or newer and ffmpeg.
 
 ```bash
 git clone https://github.com/alieren38123/harmoni.git
@@ -61,7 +62,14 @@ pip install -r requirements.txt
 python gui_main.py
 ```
 
-Use `python main.py` for the command line version. To try the download controls, switch to the branch first:
+The command line version needs a `config.json` file. The desktop app creates it on first launch. If you have not opened the desktop app yet, copy the example file first:
+
+```bash
+cp config.json.example config.json
+python main.py
+```
+
+To try the download controls, switch to the branch first:
 
 ```bash
 git switch feature/download-controls
@@ -85,11 +93,11 @@ For personal use only. Respect copyright and the terms of the services you use.
 
 # HARMONI (kişisel fork)
 
-Spotify listelerindeki ve YouTube bağlantılarındaki müzikleri **yt-dlp** ile indiren, masaüstü arayüzü ve komut satırı olan Python uygulaması.
+Spotify listelerindeki ve YouTube'daki müzikleri **yt-dlp** ile indiren, masaüstü arayüzü ve komut satırı olan Python uygulaması.
 
 > Bu depo, [Ssenseii/harmoni](https://github.com/Ssenseii/harmoni) projesinin bir fork'udur. Uygulama Ssenseii ve katkıda bulunanlara aittir. Güncel sürüm ve hazır indirmeler için asıl projeyi kullan.
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-30363d?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3.11%2B-30363d?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows_%C2%B7_macOS_%C2%B7_Linux-30363d?style=flat-square)
 [![Lisans](https://img.shields.io/badge/lisans-MIT-30363d?style=flat-square)](LICENSE)
 
@@ -108,7 +116,7 @@ Dalda eklenenler:
 - Her parça için canlı ilerleme, hız ve kalan süre
 - Bekleme süresi artan otomatik yeniden deneme
 - Klasörde zaten olan parçaları atlama
-- Her çalıştırmadan sonra başarısız indirmelerin raporu
+- Kuyrukta inmeyen parçaları listeleyen bir metin dosyası
 
 <img src="images/gui_download_controls.png" alt="Daldaki indirme ekranı: hız sınırı ve paralel indirme kaydırıcıları, hızı ve kalan süresi görünen üç indirme" width="100%">
 
@@ -118,7 +126,8 @@ Dalda eklenenler:
 
 - [Exportify](https://exportify.net) CSV dosyasından Spotify listelerini içe aktarır, API kurulumu gerekmez
 - İstersen Spotify hesabına bağlanıp listelerini ve beğendiğin şarkıları alır
-- YouTube bağlantısından veya sanatçı ve şarkı aramasından indirir
+- Sanatçı ve şarkı adını YouTube'da arar, ilk sonucu indirir
+- Doğrudan YouTube bağlantısından indirir (yalnız komut satırı sürümünde)
 - MP3 dosyalarına şarkı bilgilerini yazar
 - Kütüphanedeki kopyaları bulur ve düzenler
 
@@ -135,7 +144,7 @@ Dalda eklenenler:
 
 ## Kaynaktan çalıştırma
 
-Python 3.9 veya daha yenisi ve ffmpeg gerekir.
+Python 3.11 veya daha yenisi ve ffmpeg gerekir.
 
 ```bash
 git clone https://github.com/alieren38123/harmoni.git
@@ -144,7 +153,14 @@ pip install -r requirements.txt
 python gui_main.py
 ```
 
-Komut satırı sürümü için `python main.py` kullan. İndirme kontrollerini denemek için önce dala geç:
+Komut satırı sürümü `config.json` dosyasını ister. Masaüstü uygulaması bu dosyayı ilk açılışta oluşturur. Onu henüz açmadıysan önce örnek dosyayı kopyala:
+
+```bash
+cp config.json.example config.json
+python main.py
+```
+
+İndirme kontrollerini denemek için önce dala geç:
 
 ```bash
 git switch feature/download-controls
