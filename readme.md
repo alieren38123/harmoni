@@ -1,121 +1,76 @@
+# HARMONI (personal fork)
 
-![HARMONI Main Window](gui/resources/icons/app/app_icon.ico)
-# HARMONI
+**English** · [Türkçe](readme.tr.md)
 
-A Python tool for downloading music from Spotify and YouTube using **yt-dlp**. Available as a standalone executable, desktop GUI application, or command-line interface.
+A Python app that downloads music from Spotify playlists and YouTube links with **yt-dlp**. It has a desktop interface and a command line.
 
-![HARMONI Main Window](images/gui_main.png)
+> This repository is a fork of [Ssenseii/harmoni](https://github.com/Ssenseii/harmoni). The app is the work of Ssenseii and its contributors. For the current version and ready-made downloads, use the original project.
 
-## Features
+![Python](https://img.shields.io/badge/Python-3.9%2B-30363d?style=flat-square)
+![Platform](https://img.shields.io/badge/platform-Windows_%C2%B7_macOS_%C2%B7_Linux-30363d?style=flat-square)
+[![License](https://img.shields.io/badge/license-MIT-30363d?style=flat-square)](LICENSE)
 
-- **Desktop GUI** - Modern graphical interface with drag-and-drop Exportify support
-- **Spotify Integration** - Download from your playlists and liked songs via OAuth
-- **YouTube Downloads** - Download from links or search by artist/song
-- **Batch Downloads** - Download entire playlists with concurrent processing
-- **Exportify Support** - Import playlists from CSV exports (easiest method!)
-- **Metadata Embedding** - Automatic ID3 tagging for MP3 files
-- **Library Management** - Duplicate detection, cleanup, and organization
+<img src="images/gui_main.png" alt="HARMONI home screen" width="100%">
 
-## Installation Options
+## What is in this fork
 
-### Option 1: Standalone Executable (Easiest)
+| Branch | Contents |
+|---|---|
+| `main` | The original project at 1.2.0, as of 30 July 2026, plus this README |
+| [`feature/download-controls`](../../tree/feature/download-controls) | My experiment with download controls for the desktop app |
 
-Download from the [Releases](https://github.com/Ssenseii/harmoni/releases) page:
+The branch adds:
 
-- **Windows**: `HARMONI.exe` — double-click to run
-- **macOS**: `HARMONI-macos-arm64.dmg` (Apple Silicon) — open the DMG and drag HARMONI to Applications
+- 1 to 8 parallel downloads with a shared speed limit
+- Live progress, speed and remaining time for each track
+- Automatic retries with growing wait times
+- Skipping tracks that are already in the folder
+- A report of failed downloads after each run
 
-No Python installation required. FFmpeg is bundled.
+**Status:** experimental. The change was proposed to the original project, the review asked for fixes, and it was closed in November 2026 without being merged. Known problem: cancelling a download can freeze the app.
 
-See [Standalone Guide](docs/guides/standalone.md) for details.
+## What the app does
 
-### Option 2: Python Installation
+- Imports Spotify playlists from an [Exportify](https://exportify.net) CSV file, with no API setup
+- Optionally connects to your Spotify account for playlists and liked songs
+- Downloads from YouTube links or by searching for artist and song
+- Writes track information into MP3 files
+- Finds duplicates and tidies the library
+
+<table>
+  <tr>
+    <td width="50%"><img src="images/gui_downloads.png" alt="Downloads screen"></td>
+    <td width="50%"><img src="images/gui_youtube.png" alt="YouTube search screen"></td>
+  </tr>
+  <tr>
+    <td align="center">Downloads</td>
+    <td align="center">YouTube search</td>
+  </tr>
+</table>
+
+## Run from source
+
+Requires Python 3.9 or newer and ffmpeg.
 
 ```bash
-# Clone and install
-git clone https://github.com/Ssenseii/harmoni.git
+git clone https://github.com/alieren38123/harmoni.git
 cd harmoni
 pip install -r requirements.txt
-
-# Run the GUI
 python gui_main.py
-
-# Or run the CLI
-python main.py
 ```
 
-### Option 3: Docker
+Use `python main.py` for the command line version. To try the download controls, switch to the branch first:
 
 ```bash
-docker compose build
-docker compose run --rm --service-ports harmoni
+git switch feature/download-controls
 ```
-
-### Option 4: Build macOS from Source
-
-On any Mac with Python 3.12+ and Homebrew:
-
-```bash
-chmod +x build-macos.sh
-./build-macos.sh
-```
-
-This produces a `HARMONI-macos-<arch>.dmg` with ffmpeg bundled.
-
-## Quick Start
-
-### GUI (Recommended)
-
-The easiest way to download your Spotify music:
-
-1. Launch HARMONI (exe, app, or `python gui_main.py`)
-2. Go to [exportify.net](https://exportify.net) and log in with Spotify
-3. Export your playlists as CSV files
-4. Drag and drop the CSV into HARMONI
-
-No Spotify API setup required!
-
-### Command Line
-
-```bash
-python main.py
-# or
-./start.sh
-```
-
-See [CLI Guide](docs/guides/cli.md) for all available commands.
-
-## Screenshots
-
-| Home | Downloads |
-|------|-----------|
-| ![Home](images/gui_main.png) | ![Downloads](images/gui_downloads.png) |
-
-| YouTube Search | Settings |
-|----------------|----------|
-| ![YouTube](images/gui_youtube.png) | ![Settings](images/gui_settings.png) |
-
-## Requirements
-
-- **Standalone EXE/DMG**: None (ffmpeg bundled)
-- **Python version**: Python 3.9+ and ffmpeg
 
 ## Documentation
 
-See the [docs/](docs/) folder for detailed guides:
+Guides from the original project: [installation](docs/guides/installation.md) · [desktop app](docs/guides/gui.md) · [command line](docs/guides/cli.md) · [Spotify setup](docs/guides/spotify-setup.md) · [settings](docs/guides/configuration.md) · [Docker](docs/guides/docker.md)
 
-- [Installation Guide](docs/guides/installation.md) - Full setup instructions
-- [GUI Guide](docs/guides/gui.md) - Using the desktop application
-- [CLI Guide](docs/guides/cli.md) - Command-line interface reference
-- [Standalone Guide](docs/guides/standalone.md) - Using the executable
-- [Spotify Setup](docs/guides/spotify-setup.md) - Connect your Spotify account
-- [Configuration](docs/guides/configuration.md) - Settings reference
-- [Docker](docs/guides/docker.md) - Container deployment
+## License and use
 
-## License
+[MIT](LICENSE), Copyright (c) 2025 Ssenseii.
 
-MIT License - see [LICENSE](LICENSE) for details.
-
-## Disclaimer
-
-This tool is for **personal use only**. Respect copyright laws and YouTube's terms of service.
+For personal use only. Respect copyright and the terms of the services you use.
