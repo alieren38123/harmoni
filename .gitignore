@@ -32,7 +32,6 @@ data/spotify_tokens.json
 export/
 
 # IDE
-.claude/
 .vscode/
 .idea/
 

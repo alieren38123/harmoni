@@ -50,7 +50,7 @@ export/
 todo.md
 changelog.md
 
-# Docker-related files (kept out of build context per request)
+# Docker-related files (kept out of build context)
 Dockerfile
 docker-compose.yml
 .dockerignore

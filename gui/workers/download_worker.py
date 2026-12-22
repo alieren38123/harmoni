@@ -203,7 +203,7 @@ class DownloadWorker(QThread):
             from datetime import datetime
 
             lines = [
-                f"# Inmeyen sarkilar - {datetime.now():%Y-%m-%d %H:%M}",
+                f"# İnmeyen şarkılar - {datetime.now():%Y-%m-%d %H:%M}",
                 f"# Toplam: {len(failed)}",
                 "",
             ]
