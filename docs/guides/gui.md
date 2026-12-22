@@ -19,7 +19,7 @@ python gui_main.py
 
 ## Home Screen
 
-![Home Screen](../images/gui_main.png)
+![Home Screen](../../images/gui_main.png)
 
 The home screen provides the easiest way to get started with HARMONI using Exportify.
 
@@ -40,7 +40,7 @@ HARMONI will automatically parse the CSV and queue all tracks for download.
 
 ## YouTube Tab
 
-![YouTube Tab](../images/gui_youtube.png)
+![YouTube Tab](../../images/gui_youtube.png)
 
 Download music directly from YouTube by URL or search query.
 
@@ -65,7 +65,7 @@ Download music directly from YouTube by URL or search query.
 
 ## Downloads Tab
 
-![Downloads Tab](../images/gui_downloads.png)
+![Downloads Tab](../../images/gui_downloads.png)
 
 Monitor and manage your download queue.
 
@@ -100,7 +100,7 @@ Each track shows:
 
 ## Settings Tab
 
-![Settings Tab](../images/gui_settings.png)
+![Settings Tab](../../images/gui_settings.png)
 
 Configure HARMONI to your preferences.
 
